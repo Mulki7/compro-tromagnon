@@ -1,22 +1,22 @@
 # Design System — Tromagnon Records
 
-> **Versi 1.6** · Diperbarui 28 November 2026 · Standar acuan: WCAG 2.2 (AA)
+> **Versi 2.0 (Public Artsy Editorial Overhaul)** · Diperbarui 16 Desember 2026 · Standar acuan: WCAG 2.2 (AA)
 
-Panduan visual resmi untuk ekosistem **Tromagnon Records** (Public Website & Label Admin Console): warna, tipografi, spasi, radius, komponen, pola layout, gerak, copywriting UI, dan aksesibilitas. Dirancang bergaya editorial bersih untuk membaca arsip rilisan, profil band, dan katalog fisik (*cassette* & *vinyl*), sekaligus menghadirkan konsol operasional bento yang berkarakter untuk tim label.
+Panduan visual resmi untuk ekosistem **Tromagnon Records** (Public Website & Label Admin Console). Halaman publik mengusung estetika **borderless artsy editorial** — memadukan sinyal gelap **CRT scanline (`#050606`)**, kanvas arsip **Matte Warm Bone (`#F1F0EC`)**, skala tipografi monumental, *stair-stepped horizontal filmstrip*, **Dual-Island Frosted Navbar beraksen pixel**, dan **billing-block `1px` hairlines** — sementara Admin Console (`/admin`) tetap mempertahankan konsol operasional bento yang terstruktur dan bersih.
 
 ## Ringkasan Cepat
 
 | Aspek | Keputusan |
 | :--- | :--- |
-| **DNA warna** | `#F1F2EE` Archival Off-White · `#111111` Matte Vinyl Ink · `#31605A` Pine Teal · `#224540` Deep Pine |
-| **Proporsi warna** | 60% Background · 25% Surface · 10% Aksen · 5% Hover/Aktif (lihat catatan di §1) |
-| **Font display** | `Salmont` (`next/font/local`): hero display & `H2` publik, *brand mark* sidebar & Page Title `H1` Admin |
-| **Font aksen arsip (Khusus Public)** | `Collisio` (`next/font/local`): stempel format fisik (`12"`, `45 RPM`, `TAPE`), kode katalog (`TR010`), nomor slide, & aksen drop di halaman publik (**tidak dipakai di Admin Console**) |
-| **Font utama (UI & Body)** | [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans): body, bio band, *liner notes*, navigasi, tombol, input form, sel tabel, ringkasan form, & angka KPI |
-| **Bentuk (Public)** | Sudut hampir tegas (`2px`–`4px`), garis tipis, terasa seperti cetakan fisik / *vinyl sleeve* |
-| **Bentuk (Admin)** | Sudut halus terstruktur (`6px` / `8px` / `12px`), bento full-height (`100dvh`), tanpa bayangan berat |
-| **Aksesibilitas** | Teks ≥ 4.5:1, komponen UI ≥ 3:1 (`#767D75`), fokus keyboard 2px, `prefers-reduced-motion` |
-| **Prinsip** | Konten arsip jadi pusat; kontras tipografi berat-vs-ringan; copywriting ringkas tanpa teks berulang |
+| **DNA warna (Public v2)** | `#050606` Pitch CRT Black · `#F1F0EC` Matte Warm Bone · `#111111` Matte Ink · `#31605A` Pine Teal · `#D8432A` Satelit Vermilion · `#EAE26A` Acid Cursor Highlight |
+| **Font display** | `Salmont` (`next/font/local`) & Ultra-Bold Grotesk (`Plus Jakarta Sans 800`) untuk wordmark monumental `TROMAGNON` |
+| **Font aksen arsip (Public)** | `Collisio` (`next/font/local`): stempel kode katalog (`TR-2601`) & format besar |
+| **Font pixel-bitmap (Public)** | `Silkscreen` (`next/font/google`, `--font-pixel`): label mikro di dalam *thin pill* (`[ SHOEGAZE ]`, `[ CASSETTE ]`), koordinat Bogor, dan drawer navbar pixel |
+| **Font utama (UI & Body)** | [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans): body, bio band, *liner notes*, navigasi, & Admin Console |
+| **Bentuk (Public v2)** | **Anti-Kotak / Borderless:** Foto & artwork tampil tanpa border berat/drop-shadow; pemisahan ruang dibangun dari *whitespace*, *stair-stepped height*, `+` registration crosshairs, dan `1px` hairlines. Navbar memakai *frosted squircle* (`14px`) dengan ikon 1-bit pixel. |
+| **Bentuk (Admin)** | Sudut halus terstruktur (`6px` / `8px` / `12px`), bento full-height (`100dvh`), tanpa bayangan berat (**tetap utuh**) |
+| **Aksesibilitas** | Teks ≥ 4.5:1, komponen UI ≥ 3:1, fokus keyboard 2px, `prefers-reduced-motion` |
+| **Prinsip** | Zero blocking preloader; 70%+ ruang napas editorial; kontras skala raksasa vs mikro-pixel; 100% HTML semantik (SSR) |
 
 ---
 

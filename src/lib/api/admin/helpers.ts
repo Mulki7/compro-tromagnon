@@ -60,3 +60,57 @@ export function appendIfPresent(
   if (value === undefined || value === null || value === "") return;
   formData.append(key, String(value));
 }
+
+const MAX_SAFE_BYTES = 3.2 * 1024 * 1024; // Stay safely under Go Fiber's default 4 MB BodyLimit
+
+/**
+ * Automatically downscales/compresses oversized raster images (> 3.2 MB)
+ * client-side before upload so high-res press photos never trigger Fiber's 4 MB Network Error.
+ */
+export async function compressImageIfNeeded(file: File): Promise<File> {
+  if (typeof window === "undefined") return file;
+  if (file.size <= MAX_SAFE_BYTES) return file;
+  if (!/^image\/(jpeg|jpg|png|webp)$/i.test(file.type)) return file;
+
+  return new Promise((resolve) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const maxDim = 2200;
+      let { width, height } = img;
+      if (width > maxDim || height > maxDim) {
+        const scale = maxDim / Math.max(width, height);
+        width = Math.round(width * scale);
+        height = Math.round(height * scale);
+      }
+
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) {
+        resolve(file);
+        return;
+      }
+      ctx.drawImage(img, 0, 0, width, height);
+      canvas.toBlob(
+        (blob) => {
+          if (!blob || blob.size >= file.size) {
+            resolve(file);
+            return;
+          }
+          const safeName = file.name.replace(/\.[^.]+$/, "") + ".jpg";
+          resolve(new File([blob], safeName, { type: "image/jpeg" }));
+        },
+        "image/jpeg",
+        0.86
+      );
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      resolve(file);
+    };
+    img.src = url;
+  });
+}
