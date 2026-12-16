@@ -1,6 +1,6 @@
 import { apiClient } from "../client";
 import { ApiResponse, HeroBanner } from "@/types/models";
-import { appendIfPresent, postFormData, putFormData } from "./helpers";
+import { appendIfPresent, compressImageIfNeeded, postFormData, putFormData } from "./helpers";
 
 export interface HeroFormPayload {
   title: string;
@@ -47,9 +47,12 @@ export async function getAdminHeroBanner(
 export async function createHeroBanner(
   payload: HeroFormPayload
 ): Promise<ApiResponse<HeroBanner>> {
+  const safeImage = payload.banner_image
+    ? await compressImageIfNeeded(payload.banner_image)
+    : payload.banner_image;
   return postFormData<HeroBanner>(
     "/admin/hero-banners",
-    buildHeroFormData(payload)
+    buildHeroFormData({ ...payload, banner_image: safeImage })
   );
 }
 
@@ -57,9 +60,12 @@ export async function updateHeroBanner(
   id: string,
   payload: HeroFormPayload
 ): Promise<ApiResponse<HeroBanner>> {
+  const safeImage = payload.banner_image
+    ? await compressImageIfNeeded(payload.banner_image)
+    : payload.banner_image;
   return putFormData<HeroBanner>(
     `/admin/hero-banners/${id}`,
-    buildHeroFormData(payload)
+    buildHeroFormData({ ...payload, banner_image: safeImage })
   );
 }
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans, Silkscreen } from "next/font/google";
+import { PublicLayoutGate } from "@/components/public/PublicLayoutGate";
 import "./globals.css";
 
 const salmont = localFont({
@@ -21,15 +22,23 @@ const collisio = localFont({
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600", "700", "800"],
   style: ["normal", "italic"],
   variable: "--font-plus-jakarta-sans",
   display: "swap",
 });
 
+const silkscreen = Silkscreen({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-pixel",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Tromagnon Records",
-  description: "Tromagnon Records — Independent Record Label & Audio Archive",
+  title: "Tromagnon Records — Bogor Independent Record Label & Archive",
+  description:
+    "An independent net-record-label curating familiar sounds from Bogor, Indonesia — pressed to cassette, vinyl, and the open web.",
 };
 
 export default function RootLayout({
@@ -40,10 +49,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${salmont.variable} ${collisio.variable} ${plusJakartaSans.variable}`}
+      className={`${salmont.variable} ${collisio.variable} ${plusJakartaSans.variable} ${silkscreen.variable}`}
     >
-      <body className="min-h-screen bg-[#F1F2EE] text-[#111111] font-sans antialiased selection:bg-[#31605A] selection:text-[#F1F2EE]">
-        {children}
+      <body className="min-h-screen bg-[#F1F0EC] text-[#111111] font-sans antialiased selection:bg-[#31605A] selection:text-[#F1F0EC]">
+        <PublicLayoutGate>{children}</PublicLayoutGate>
       </body>
     </html>
   );
